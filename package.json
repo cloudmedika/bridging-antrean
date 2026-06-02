@@ -1,0 +1,26 @@
+{
+  "name": "bridging-antrean",
+  "version": "1.0.0",
+  "description": "REST API untuk Bridging Antrean menggunakan Bun, ElysiaJS, dan Prisma ORM dengan MySQL",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir ./dist --target bun",
+    "db:push": "bunx prisma db push",
+    "db:migrate": "bunx prisma migrate dev",
+    "db:studio": "bunx prisma studio"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.2.0",
+    "@elysiajs/jwt": "^1.4.2",
+    "@elysiajs/swagger": "^1.2.0",
+    "@prisma/client": "^5.14.0",
+    "elysia": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "prisma": "^5.14.0",
+    "typescript": "^5.4.5"
+  }
+}

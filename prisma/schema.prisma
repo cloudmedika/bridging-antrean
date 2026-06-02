@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String   
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Pasien {
+  id          Int       @id @default(autoincrement())
+  nik         String    @unique
+  nomorkartu  String?
+  norm        String    @unique
+  noHp        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  antrean     Antrean[]
+
+  @@map("pasien")
+}
+
+model MasterPoli {
+  id             Int            @id @default(autoincrement())
+  namaPoliklinik String
+  kodePoli       String         @unique
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  jadwalDokter   JadwalDokter[]
+
+  @@map("master_poli")
+}
+
+model JadwalDokter {
+  id         Int        @id @default(autoincrement())
+  hari       Int        // tipe number
+  namaHari   String
+  kodeDokter String
+  namaDokter String
+  jamPraktek String     // tipe string
+  poliId     Int
+  poli       MasterPoli @relation(fields: [poliId], references: [id])
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  antrean    Antrean[]
+
+  @@map("jadwal_dokter")
+}
+
+model Antrean {
+  id              Int          @id @default(autoincrement())
+  kodeBooking     String       @unique // Kode booking unik, digenerate manual dari server-side (misal: 6-8 digit alphanumeric)
+  nomorAntrean    String       // nomorantrean
+  angkaAntrean    Int          // angkaantrean
+  tanggalPeriksa  DateTime     @db.Date // Hanya menyimpan bagian tanggal (date)
+  jenisKunjungan  String       // Bisa berupa "Rujukan FKTP", "Rujukan Internal", dll
+  nomorReferensi  String?      // Boleh kosong/null
+  estimasiDilayani String       // estimasidilayani string saja
+  sisaKuotaJkn    Int          // sisakuotajkn bentuk int
+  kuotaJkn        Int          // kuotajkn bentuk int
+  sisaKuotaNonJkn Int          // sisakuotanonjkn bentuk int
+  kuotaNonJkn     Int          // kuotanonjkn bentuk int
+  keterangan      String?      // keterangan boleh kosong
+  pasienId        Int
+  pasien          Pasien       @relation(fields: [pasienId], references: [id])
+  jadwalDokterId  Int
+  jadwalDokter    JadwalDokter @relation(fields: [jadwalDokterId], references: [id])
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@map("antrean")
+}
+
+
